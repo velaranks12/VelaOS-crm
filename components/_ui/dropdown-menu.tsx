@@ -92,7 +92,7 @@ function DropdownMenuRadioItem({
     >
       <span className="absolute left-2 flex size-2 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <span className="bg-status block size-1.5 rounded-full" />
+          <span className="bg-selected block size-1.5 rounded-full" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}

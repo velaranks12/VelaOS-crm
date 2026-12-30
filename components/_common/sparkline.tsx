@@ -1,4 +1,11 @@
-import { TREND_PATTERN } from "@/data/companies";
+import {
+  STATUS_FILL,
+  STATUS_FILL_MUTED,
+  TREND_LABELS,
+  trendDirection,
+  trendSplit,
+  trendStatus,
+} from "@/lib/status";
 import { cn } from "@/lib/utils";
 
 type SparklineProps = {
@@ -24,9 +31,16 @@ const HEIGHT_CLASS: Record<number, string> = {
 };
 
 export default function Sparkline({ values, className }: SparklineProps) {
+  const direction = trendDirection(values);
+  const status = trendStatus(values);
+  const split = trendSplit(values);
+
   return (
     <span
-      aria-hidden
+      role="img"
+      aria-label={
+        direction ? `Trend: ${TREND_LABELS[direction]}` : "Trend: not enough data"
+      }
       className={cn("flex h-[14px] items-end gap-px", className)}
     >
       {values.map((value, index) => (
@@ -35,9 +49,7 @@ export default function Sparkline({ values, className }: SparklineProps) {
           className={cn(
             "w-1 shrink-0 rounded-[1px]",
             HEIGHT_CLASS[Math.min(14, Math.max(1, Math.round(value)))],
-            TREND_PATTERN[index % TREND_PATTERN.length]
-              ? "bg-trend"
-              : "bg-trend-muted",
+            index < split ? STATUS_FILL_MUTED[status] : STATUS_FILL[status],
           )}
         />
       ))}

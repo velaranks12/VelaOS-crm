@@ -22,7 +22,6 @@ import ActivityTrend from "./activity-trend";
 import ScoreCard from "./score-card";
 import {
   SCORE_CARDS,
-  TAG_TONES,
   TREND_WINDOWS,
   ownerByName,
 } from "@/data/companies";
@@ -96,7 +95,7 @@ export default function CompanyDetail() {
                 <h2 className="truncate">{company.name}</h2>
                 <div className="flex flex-wrap items-center gap-[3px]">
                   {company.tags.map((tag) => (
-                    <Tag key={tag} tone={TAG_TONES[tag]} size="sm">
+                    <Tag key={tag} tone="neutral" size="sm">
                       {tag}
                     </Tag>
                   ))}

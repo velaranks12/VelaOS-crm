@@ -1,6 +1,6 @@
-# Kargul Starter
+# Vela OS
 
-Next.js 16 + React 19 + Tailwind CSS 4 boilerplate. Read `CONVENTIONS.md` before writing any component, section, or page — it is the whole spec for how this repo is built.
+The CRM and client portal for Vela Ranks. Next.js 16, React 19 and Tailwind CSS 4, built on the MIT licensed `kargulstudio/sales-crm`. Read `CONVENTIONS.md` before writing any component, section, or page — it is the whole spec for how this repo is built.
 
 ## Getting started
 

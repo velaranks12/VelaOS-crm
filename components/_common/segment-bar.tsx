@@ -1,34 +1,26 @@
+import {
+  STATUS_FILL,
+  STATUS_LABELS,
+  scoreStatus,
+  type Status,
+} from "@/lib/status";
 import { cn } from "@/lib/utils";
 
-type SegmentTone = "auto" | "danger" | "warning" | "success";
-
 type SegmentBarProps = {
+  label: string;
   percent: number;
   segments?: number;
-  tone?: SegmentTone;
+  status?: Status;
   className?: string;
   segmentClassName?: string;
   trackClassName?: string;
 };
 
-const TONE_CLASS: Record<Exclude<SegmentTone, "auto">, string> = {
-  danger: "bg-danger",
-  warning: "bg-warning",
-  success: "bg-success",
-};
-
-function autoTone(index: number, filled: number) {
-  const red = Math.floor(filled / 3);
-  const amber = Math.ceil(filled / 3);
-  if (index < red) return TONE_CLASS.danger;
-  if (index < red + amber) return TONE_CLASS.warning;
-  return TONE_CLASS.success;
-}
-
 export default function SegmentBar({
+  label,
   percent,
   segments = 17,
-  tone = "auto",
+  status = scoreStatus(percent),
   className,
   segmentClassName,
   trackClassName = "bg-track",
@@ -38,9 +30,15 @@ export default function SegmentBar({
   return (
     <span
       role="meter"
+      aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
+      aria-valuetext={
+        status === "neutral"
+          ? `${percent}%`
+          : `${percent}%, ${STATUS_LABELS[status]}`
+      }
       className={cn(
         "flex h-[14px] items-center gap-[2px] overflow-hidden rounded-[2px] bg-white/8 px-[2px]",
         className,
@@ -52,11 +50,7 @@ export default function SegmentBar({
           className={cn(
             "h-[10px] min-w-px flex-1 rounded-[1px]",
             segmentClassName,
-            index < filled
-              ? tone === "auto"
-                ? autoTone(index, filled)
-                : TONE_CLASS[tone]
-              : trackClassName,
+            index < filled ? STATUS_FILL[status] : trackClassName,
           )}
         />
       ))}

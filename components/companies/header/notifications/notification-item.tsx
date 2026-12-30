@@ -102,7 +102,7 @@ export default function NotificationItem({
       {unread && (
         <span
           aria-hidden
-          className="bg-danger pointer-events-none absolute top-4 right-3 size-1.5 rounded-full"
+          className="bg-foreground pointer-events-none absolute top-4 right-3 size-1.5 rounded-full"
         />
       )}
     </li>

@@ -4,7 +4,7 @@ type TableFooterProps = {
   count: number;
 };
 
-const CALCULATIONS = ["Sum of pipeline", "Avg win probality", "Add Calculation"];
+const CALCULATIONS = ["Sum of pipeline", "Avg win probability", "Add Calculation"];
 
 export default function TableFooter({ count }: TableFooterProps) {
   return (

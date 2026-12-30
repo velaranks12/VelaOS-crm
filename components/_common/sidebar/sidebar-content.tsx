@@ -2,10 +2,11 @@
 
 import Button from "@/components/_ui/button";
 import { ScrollArea } from "@/components/_ui/scroll-area";
+import BrandMark from "@/components/_common/brand-mark";
 import SidebarNavItem from "./sidebar-nav-item";
 import SidebarSection from "./sidebar-section";
+import { COMPANY_NAME, SITE_NAME } from "@/lib/seo";
 import { useCompaniesStore } from "@/stores/companies-store";
-import Logo from "@/public/assets/images/_common/logo.svg";
 import BuildingIcon from "@/public/assets/images/companies/sidebar/building.svg";
 import ClipboardIcon from "@/public/assets/images/companies/sidebar/clipboard.svg";
 import BarChartIcon from "@/public/assets/images/companies/sidebar/bar-chart.svg";
@@ -32,13 +33,13 @@ export default function SidebarContent() {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="border-sidebar-border bg-sidebar-accent flex shrink-0 items-center gap-2 border-b p-3">
-        <Logo aria-hidden className="size-8 shrink-0 overflow-visible" />
+        <BrandMark className="size-8 shrink-0" />
         <div className="flex min-w-0 flex-col gap-1">
           <span className="lead-style block truncate font-medium tracking-[-0.01em]">
-            Sales CRM
+            {SITE_NAME}
           </span>
           <span className="caption-style text-subtle block truncate">
-            Company pipeline
+            {COMPANY_NAME}
           </span>
         </div>
       </div>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "Sales CRM";
+export const COMPANY_NAME = "Vela Ranks";
+export const SITE_NAME = "Vela OS";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
-export const SITE_DESCRIPTION = "Company pipeline for the sales team.";
+export const SITE_DESCRIPTION = "The CRM and client portal for Vela Ranks.";
 export const DEFAULT_OG_IMAGE = "/opengraph-image.jpg";
 
 export function absoluteUrl(path: string) {
@@ -29,7 +30,7 @@ export const SITE_ROUTES: SiteRoute[] = [
   {
     path: "/",
     title: "Companies",
-    description: SITE_DESCRIPTION,
+    description: "Every company, its owner, open deals and win probability.",
     changeFrequency: "weekly",
     priority: 1,
   },
@@ -49,9 +50,10 @@ export function pageMetadata({
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataOptions): Metadata {
   const url = absoluteUrl(path);
+  const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 
   return {
-    title,
+    title: fullTitle,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -59,13 +61,13 @@ export function pageMetadata({
       type: "website",
       url,
       siteName: SITE_NAME,
-      title,
+      title: fullTitle,
       description,
       images: [{ url: absoluteUrl(image) }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: [absoluteUrl(image)],
     },

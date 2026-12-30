@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
+import type { Status } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
 export const tagVariants = cva(
@@ -7,23 +8,14 @@ export const tagVariants = cva(
   {
     variants: {
       tone: {
-        blue: "border-(--tag-blue-border) bg-(--tag-blue-bg) text-(--tag-blue-text)",
-        purple:
-          "border-(--tag-purple-border) bg-(--tag-purple-bg) text-(--tag-purple-text)",
-        green:
-          "border-(--tag-green-border) bg-(--tag-green-bg) text-(--tag-green-text)",
-        moss: "border-(--tag-moss-border) bg-(--tag-moss-bg) text-(--tag-moss-text)",
-        red: "border-(--tag-red-border) bg-(--tag-red-bg) text-(--tag-red-text)",
-        orange:
-          "border-(--tag-orange-border) bg-(--tag-orange-bg) text-(--tag-orange-text)",
-        amber:
-          "border-(--tag-amber-border) bg-(--tag-amber-bg) text-(--tag-amber-text)",
-        teal: "border-(--tag-teal-border) bg-(--tag-teal-bg) text-(--tag-teal-text)",
-        yellow:
-          "border-(--tag-yellow-border) bg-(--tag-yellow-bg) text-(--tag-yellow-text)",
+        good: "border-status-good-line bg-status-good-surface text-status-good-text",
+        warning:
+          "border-status-warning-line bg-status-warning-surface text-status-warning-text",
+        critical:
+          "border-status-critical-line bg-status-critical-surface text-status-critical-text",
         neutral:
-          "border-(--tag-neutral-border) bg-(--tag-neutral-bg) text-(--tag-neutral-text)",
-      },
+          "border-status-neutral-line bg-status-neutral-surface text-status-neutral-text",
+      } satisfies Record<Status, string>,
       size: {
         md: "px-2",
         sm: "px-1.5",

@@ -59,7 +59,7 @@ export default function Notifications() {
           {unreadCount > 0 && (
             <span
               aria-hidden
-              className="bg-danger ring-secondary absolute top-[7px] right-[7px] size-1.5 rounded-full ring-2"
+              className="bg-foreground ring-secondary absolute top-[7px] right-[7px] size-1.5 rounded-full ring-2"
             />
           )}
         </Button>

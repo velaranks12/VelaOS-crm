@@ -6,7 +6,7 @@ import Avatar from "@/components/_ui/avatar";
 import { CommandItem } from "@/components/_ui/command";
 import Tag from "@/components/_ui/tag";
 import SegmentBar from "@/components/_common/segment-bar";
-import { TAG_TONES, ownerByName, type Company } from "@/data/companies";
+import { ownerByName, type Company } from "@/data/companies";
 import { formatDate, formatMoney, splitTags } from "@/lib/companies";
 import { cn } from "@/lib/utils";
 import CalendarIcon from "@/public/assets/images/_common/calendar.svg";
@@ -87,7 +87,7 @@ export function CommandCompanyRow({
 
       <span className="hidden min-w-0 items-center gap-[3px] overflow-hidden md:flex">
         {visible.map((tag) => (
-          <Tag key={tag} tone={TAG_TONES[tag]} size="sm">
+          <Tag key={tag} tone="neutral" size="sm">
             {tag}
           </Tag>
         ))}
@@ -109,7 +109,11 @@ export function CommandCompanyRow({
       </span>
 
       <span className="hidden items-center justify-end gap-2 tabular-nums lg:flex">
-        <SegmentBar percent={company.winProbability} className="w-[60px]" />
+        <SegmentBar
+          label="Win probability"
+          percent={company.winProbability}
+          className="w-[60px]"
+        />
         <span className="w-[4ch] text-right">{company.winProbability}%</span>
       </span>
 

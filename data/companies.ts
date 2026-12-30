@@ -14,32 +14,6 @@ export type Segment = (typeof SEGMENTS)[number];
 export type Stage = (typeof STAGES)[number];
 export type Tag = Segment | Stage;
 
-export type TagTone =
-  | "blue"
-  | "purple"
-  | "green"
-  | "moss"
-  | "red"
-  | "orange"
-  | "amber"
-  | "teal"
-  | "yellow"
-  | "neutral";
-
-export const TAG_TONES: Record<Tag, TagTone> = {
-  Enterprise: "blue",
-  "Mid-Market": "moss",
-  SMB: "yellow",
-  Strategic: "red",
-  "New Logo": "green",
-  Upsell: "purple",
-  Expansion: "green",
-  Renewal: "green",
-  Pilot: "orange",
-  "Co-Sell": "amber",
-  "Land & Expand": "teal",
-};
-
 export type Owner = {
   name: string;
   avatar: string;
@@ -111,23 +85,6 @@ export type Company = {
   activityDays: number;
   logo?: string;
 };
-
-export const TREND_PATTERN = [
-  false,
-  true,
-  true,
-  false,
-  true,
-  true,
-  false,
-  true,
-  false,
-  true,
-  false,
-  true,
-  true,
-  false,
-];
 
 export const DEFAULT_TREND = [4, 4, 5, 5, 2, 7, 11, 7, 5, 7, 5, 3, 7, 14];
 

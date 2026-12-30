@@ -1,7 +1,9 @@
 import type { ComponentType, SVGProps } from "react";
+import Tag from "@/components/_ui/tag";
 import Sparkline from "@/components/_common/sparkline";
 import type { Company } from "@/data/companies";
 import { companyActivity } from "@/lib/companies";
+import { TREND_LABELS, trendDirection, trendStatus } from "@/lib/status";
 import CursorClickIcon from "@/public/assets/images/companies/detail/cursor-click.svg";
 import MailIcon from "@/public/assets/images/companies/detail/mail-03.svg";
 import CalendarIcon from "@/public/assets/images/companies/detail/calendar.svg";
@@ -19,6 +21,7 @@ type Stat = {
 
 export default function ActivityTrend({ company }: ActivityTrendProps) {
   const activity = companyActivity(company);
+  const direction = trendDirection(company.trend);
   const stats: Stat[] = [
     { icon: CursorClickIcon, label: "Total touches", value: activity.touches },
     { icon: MailIcon, label: "Emails", value: activity.emails },
@@ -30,8 +33,13 @@ export default function ActivityTrend({ company }: ActivityTrendProps) {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-[3px]">
-          <span className="block text-[24px] leading-none">{activity.total}</span>
+          <span className="block text-[24px] leading-none tabular-nums">{activity.total}</span>
           <Sparkline values={company.trend} className="h-[22px]" />
+          {direction && (
+            <Tag tone={trendStatus(company.trend)} className="ml-2">
+              {TREND_LABELS[direction]}
+            </Tag>
+          )}
         </div>
         <span className="caption-style block text-soft">
           Spikes around QBR prep and renewal review

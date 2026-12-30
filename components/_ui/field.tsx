@@ -42,7 +42,7 @@ export default function Field({
         <span
           id={`${htmlFor}-error`}
           role="alert"
-          className="caption-style text-danger block"
+          className="caption-style text-status-critical block"
         >
           {error}
         </span>

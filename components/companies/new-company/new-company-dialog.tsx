@@ -149,7 +149,7 @@ export default function NewCompanyDialog() {
                 autoComplete="off"
                 aria-invalid={nameError ? true : undefined}
                 aria-describedby={nameError ? "company-name-error" : undefined}
-                className="aria-invalid:border-danger"
+                className="aria-invalid:border-status-critical"
                 autoFocus
               />
             </Field>
@@ -271,6 +271,7 @@ export default function NewCompanyDialog() {
                   onValueChange={([value]) => update("winProbability", value)}
                 />
                 <SegmentBar
+                  label="Win probability"
                   percent={form.winProbability}
                   segments={40}
                   className="h-3 w-full border border-white/4 px-px"

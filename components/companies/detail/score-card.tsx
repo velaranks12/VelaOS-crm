@@ -1,5 +1,7 @@
 import Avatar from "@/components/_ui/avatar";
 import type { ScoreCard as ScoreCardData } from "@/data/companies";
+import { STATUS_TEXT, scoreStatus } from "@/lib/status";
+import { cn } from "@/lib/utils";
 import ClockIcon from "@/public/assets/images/companies/detail/clock.svg";
 import StarFilledIcon from "@/public/assets/images/companies/detail/star-filled.svg";
 import StarEmptyIcon from "@/public/assets/images/companies/detail/star-empty.svg";
@@ -9,6 +11,8 @@ type ScoreCardProps = {
 };
 
 export default function ScoreCard({ card }: ScoreCardProps) {
+  const status = scoreStatus((card.stars / 5) * 100);
+
   return (
     <article className="flex flex-col gap-4 rounded-lg bg-card p-4 shadow-[0px_4px_4px_0px_rgba(42,42,42,0.32),0px_0px_0px_1px_#0e0e0e,inset_0px_1px_0px_0px_rgba(255,255,255,0.08),inset_0px_0px_0px_1px_rgba(255,255,255,0.08)] transition-colors duration-150 ease-power3-out hover:bg-[#252525]">
       <div className="flex flex-col gap-2">
@@ -35,7 +39,11 @@ export default function ScoreCard({ card }: ScoreCardProps) {
           >
             {Array.from({ length: 5 }, (_, index) =>
               index < card.stars ? (
-                <StarFilledIcon key={index} aria-hidden className="size-2.5" />
+                <StarFilledIcon
+                  key={index}
+                  aria-hidden
+                  className={cn("size-2.5", STATUS_TEXT[status])}
+                />
               ) : (
                 <StarEmptyIcon key={index} aria-hidden className="size-2.5" />
               ),

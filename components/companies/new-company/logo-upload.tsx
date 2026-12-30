@@ -119,7 +119,7 @@ export default function LogoUpload({
           role={error ? "alert" : undefined}
           className={cn(
             "caption-style block",
-            error ? "text-danger" : "text-subtle",
+            error ? "text-status-critical" : "text-subtle",
           )}
         >
           {error ??

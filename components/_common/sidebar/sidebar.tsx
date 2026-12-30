@@ -8,6 +8,7 @@ import {
 } from "@/components/_ui/sheet";
 import SidebarContent from "./sidebar-content";
 import SidebarResizer from "./sidebar-resizer";
+import { SITE_NAME } from "@/lib/seo";
 import { useCompaniesStore } from "@/stores/companies-store";
 
 export default function Sidebar() {
@@ -28,7 +29,7 @@ export default function Sidebar() {
         >
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">
-            Sales CRM sections and pipelines
+            {SITE_NAME} sections and pipelines
           </SheetDescription>
           <SidebarContent />
         </SheetContent>

@@ -8,7 +8,7 @@ import Tag from "@/components/_ui/tag";
 import { TableCell, TableRow } from "@/components/_ui/table";
 import SegmentBar from "@/components/_common/segment-bar";
 import Sparkline from "@/components/_common/sparkline";
-import { TAG_TONES, ownerByName, type Company } from "@/data/companies";
+import { ownerByName, type Company } from "@/data/companies";
 import { formatDate, formatMoney, splitTags } from "@/lib/companies";
 import { cn } from "@/lib/utils";
 import {
@@ -72,7 +72,7 @@ export default function CompanyRow({
       <TableCell role="cell" className={cellClass("segment")}>
         <span className="flex items-center gap-[3px]">
           {visible.map((tag) => (
-            <Tag key={tag} tone={TAG_TONES[tag]}>
+            <Tag key={tag} tone="neutral">
               {tag}
             </Tag>
           ))}
@@ -106,7 +106,11 @@ export default function CompanyRow({
       </TableCell>
       <TableCell role="cell" className={cellClass("winProbability")}>
         <span className="flex items-center gap-2">
-          <SegmentBar percent={company.winProbability} className="w-[74px]" />
+          <SegmentBar
+            label="Win probability"
+            percent={company.winProbability}
+            className="w-[74px]"
+          />
           <span className="w-[4ch] text-right">{company.winProbability}%</span>
         </span>
       </TableCell>

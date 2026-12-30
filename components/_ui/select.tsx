@@ -80,7 +80,7 @@ function SelectItem({
     >
       <span className="absolute left-2 flex size-2 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <span className="block size-1.5 rounded-full bg-status" />
+          <span className="block size-1.5 rounded-full bg-selected" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
