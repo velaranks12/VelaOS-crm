@@ -210,6 +210,8 @@ Read the guide in `node_modules/next/dist/docs/` before writing routing, data fe
 
 ### 28. Secrets and data (New)
 
+This repo is a test bed for prototypes: looks, feel and CRM ideas. It never connects to, deploys over or changes the main Vela OS or its data. Use sample data and separate test accounts only, never real client records.
+
 Keys live in `.env.local` and are never committed. Ask before any destructive database change, and before writing to a live GoHighLevel, Stripe or Supabase account.
 
 ## Done means
