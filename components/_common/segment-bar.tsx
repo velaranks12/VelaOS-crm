@@ -40,7 +40,7 @@ export default function SegmentBar({
           : `${percent}%, ${STATUS_LABELS[status]}`
       }
       className={cn(
-        "flex h-[14px] items-center gap-[2px] overflow-hidden rounded-[2px] bg-white/8 px-[2px]",
+        "flex h-[14px] items-center gap-[2px] overflow-hidden rounded-[2px] bg-hover px-[2px]",
         className,
       )}
     >

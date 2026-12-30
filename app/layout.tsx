@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Archivo, Playfair_Display } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
-import ScrollToTop from "@/components/_common/scroll-to-top";
-import { SIDEBAR_WIDTH_SCRIPT } from "@/lib/sidebar";
 import "./globals.css";
 
-const geist = Geist({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-archivo",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
 });
 
 export const metadata: Metadata = {
@@ -28,18 +31,11 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={geist.variable}
+      data-look="dark"
+      className={`${archivo.variable} ${playfair.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `history.scrollRestoration="manual";${SIDEBAR_WIDTH_SCRIPT}`,
-          }}
-        />
-      </head>
-      <body className="relative z-0 font-sans antialiased">
-        <ScrollToTop />
+      <body className="relative z-0 font-sans text-[14px] leading-[1.5] antialiased">
         {children}
       </body>
     </html>

@@ -40,14 +40,14 @@ export default function FilterMenu({
           variant="secondary"
           size="none"
           className={cn(
-            "group h-[30px] gap-0 overflow-hidden text-[12px] data-[state=open]:bg-muted",
+            "group h-[30px] gap-0 overflow-hidden text-[13px] data-[state=open]:bg-muted",
             className,
           )}
         >
           {label && (
             <>
               <span className="px-[9px] font-normal text-subtle">{label}</span>
-              <span aria-hidden className="h-full w-px bg-white/8" />
+              <span aria-hidden className="h-full w-px bg-hover" />
             </>
           )}
           <span
@@ -59,7 +59,7 @@ export default function FilterMenu({
             {current?.label ?? value}
             <ChevronDownIcon
               aria-hidden
-              className="size-3 text-[#898b8d] transition-transform duration-200 ease-power3-out group-data-[state=open]:rotate-180"
+              className="size-3 text-subtle transition-transform duration-200 ease-power3-out group-data-[state=open]:rotate-180"
             />
           </span>
         </Button>

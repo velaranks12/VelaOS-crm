@@ -1,6 +1,14 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+export function keepOpenForToast(event: {
+  target: EventTarget | null;
+  preventDefault: () => void;
+}) {
+  const target = event.target as HTMLElement | null;
+  if (target?.closest?.("[data-toast]")) event.preventDefault();
+}
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

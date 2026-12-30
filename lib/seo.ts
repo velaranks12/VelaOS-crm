@@ -29,8 +29,8 @@ export type SiteRoute = {
 export const SITE_ROUTES: SiteRoute[] = [
   {
     path: "/",
-    title: "Companies",
-    description: "Every company, its owner, open deals and win probability.",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
     changeFrequency: "weekly",
     priority: 1,
   },

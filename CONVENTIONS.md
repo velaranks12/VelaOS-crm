@@ -14,13 +14,14 @@ Compare the design's mobile and desktop `h1`, `h2`, `h3` and `p` values with `@l
 
 | Style | Size | Weight | Use |
 | --- | --- | --- | --- |
-| `h1`, `.h1-style` | 16px | 500 | Page title |
-| `h2`, `.h2-style` | 16px | 600 | Panel and dialog title |
-| `h3`, `.h3-style` | 16px | 400 | Card title |
-| `p`, `.p-style` | 14px, 1.15 line height | 400 | Sentences |
-| `.lead-style` | 14px | 400 | Values and single line text |
-| `.caption-style` | 12px | 400 | Labels, hints, table headers |
-| `.eyebrow-style` | 12px, uppercase, 1px tracking | 400 | Section titles |
+| `h1`, `.h1-style` | 26px | 700 | Screen title |
+| `h2`, `.h2-style` | 17px | 700 | Panel and dialog title |
+| `h3`, `.h3-style` | 15px | 600 | Item title |
+| `p`, `.p-style` | 14px, 1.5 line height | 400 | Sentences |
+| `.summary-style` | 18px, Playfair Display | 400 | The one summary sentence per screen |
+| `.caption-style` | 13px | 400 | Labels, hints, table headers. Nothing is smaller. |
+
+Archivo is the typeface. Playfair Display is only for the summary sentence.
 
 ### 2. Folder structure
 
@@ -28,8 +29,10 @@ Compare the design's mobile and desktop `h1`, `h2`, `h3` and `p` values with `@l
 | --- | --- |
 | `app/` | Routes and metadata only. A page composes components and holds no markup of its own. |
 | `components/_ui/` | Primitives with no product knowledge: `Button`, `Tag`, `Table`, `Sheet`, `Field`. |
-| `components/_common/` | Pieces shared by several screens: sidebar, `FilterMenu`, `SegmentBar`, `Sparkline`. |
-| `components/<screen>/` | One folder per screen, split by part: `header`, `toolbar`, `table`, `detail`, `command-menu`. |
+| `components/vela/shell/` | Menu, top bar, command menu, toast. |
+| `components/vela/shared/` | Pieces used by several screens: `Screen`, `Hero`, `Panel`, `DataTable`, `Orb`, `LineChart`, `MapGrid`. |
+| `components/vela/screens/` | One file per screen. Bigger parts live in `pipeline/`, `client/` and `portal/`. |
+| `lib/vela/` | Who can see what, scoring rules, answers, message drafts and formats. |
 | `lib/` | Pure functions and constants. No JSX. |
 | `stores/` | `zustand` stores, one per screen. |
 | `data/` | Mock data and its types. Phase 1 replaces the data. |
@@ -42,9 +45,9 @@ Compare the design's mobile and desktop `h1`, `h2`, `h3` and `p` values with `@l
 
 ### 3. Screen structure
 
-A screen is one `<section>` with an `id`, built from parts in this order: header, toolbar, table, then its overlays. `components/companies/companies.tsx` is the reference. `.builderrules` mentions `ExampleSection.tsx`, which is not in this repo.
+A screen is a `Screen` with a title, one summary sentence, up to five figures, actions and an `empty` message. `Screen` draws the gradient hero and the loading, empty and error states. Everything below it sits in a `Panel`.
 
-Section padding comes from the `--padding-section-*` and `--padding-global` tokens where a page scrolls like a document. App screens use `px-4` for bars and `p-5` for panel sections.
+Screens are named by the hash, such as `#pipeline` or `#client-ridgeline`. `hooks/use-route.ts` reads it and `go()` changes it. Add new screens to `VIEWS` in `lib/vela/access.ts`, which also decides which role can open them.
 
 ### 4. Typography
 
@@ -132,11 +135,11 @@ Icons are exported from the design into `public/assets/images`. No icon library.
 
 ### 17. Scroll position
 
-`ScrollToTop` in the root layout owns scroll restoration. Do not call `window.scrollTo` on navigation.
+`components/vela/app.tsx` scrolls to the top when the screen changes. Do not scroll anywhere else.
 
 ### 18. Page metadata
 
-`lib/seo.ts` is the only place for the product name, company name, URL and route list. Each page exports `pageMetadata()`, which builds the title as `Companies | Vela OS`. Add each public route to `SITE_ROUTES`.
+`lib/seo.ts` is the only place for the product name, company name, URL and route list. Each page exports `pageMetadata()`, which builds the title as `Page | Vela OS`. Add each public route to `SITE_ROUTES`.
 
 ## Vela OS rules
 
@@ -165,16 +168,16 @@ Each status has five tokens: the base for fills and icons, `-muted` for dimmed b
 
 ### 20. Tables
 
-- Use the `Table` primitives. Header height is 38px, row height is 42px and cell padding is 12px, on every table.
-- Columns live in a `table-columns.ts` file with a key, label and alignment.
-- Rows use the shared subgrid classes, so columns line up without fixed widths.
+- Use the `Table` primitives. Header height is 40px, row height is 60px in `DataTable` and cell padding is 12px, on every table.
+- Use `DataTable`. Each column has a key, label, cell, optional sort and the width below which it hides.
 - Text aligns left, numbers align right, small charts align center.
 - Clicking a row opens its detail panel. Controls inside a row stop the click from reaching it. Each row also has a real button that opens the same panel, so the keyboard can reach it.
 
 ### 21. State
 
 - A store holds what several parts of a screen share: filters, selection, which panel is open.
-- Read one value per selector: `useCompaniesStore((state) => state.sortBy)`.
+- Read one value per selector: `useVela((state) => state.data)`.
+- Change data only through an action in `stores/vela-store.ts`. Each one goes through `commit()`, which shows a message with Undo.
 - A draft that one component owns stays in `useState`.
 - Filtering, sorting and formatting are pure functions in `lib/`, called through `useMemo`.
 - Opening one panel closes the other.
@@ -221,13 +224,21 @@ Keys live in `.env.local` and are never committed. Ask before any destructive da
 3. The screen works at phone width and by keyboard.
 4. `interface-review` has been run on each new screen and its findings are fixed.
 
-## Known gaps from the original code
+## Brand
 
-| Gap | Where | When to fix |
-| --- | --- | --- |
-| Small gray text is too faint. `--subtle` is 3.2 to 1 on the page background and `--faint` is 1.9 to 1 on the sidebar. The accessibility minimum is 4.5 to 1. | `app/globals.css` | With the brand colors |
-| Motion ignores the reduced motion setting | Overlays and menus | Phase 1 |
-| Most sidebar items and header tabs lead nowhere, and the trial and billing box is sample content | `sidebar-content.tsx`, `header.tsx` | As each phase adds its screen |
-| No loading or error state on Companies, because the data is local | `components/companies` | Phase 1 |
-| Share image `/opengraph-image.jpg` is missing | `app/` | With the logo |
-| `BrandMark`, `icon.svg`, `apple-icon.png` and `favicon.ico` hold a plain V until the logo arrives | `components/_common`, `app/` | With the logo |
+- Green `#5cd87b` is the only brand color. Forest greens carry the gradients. One solid green button per view.
+- The team side is dark by default. Anything a client reads is light by default. Both work in both.
+- The strong gradient belongs to the hero. Panels stay quiet.
+- The glass orb comes from the logo. Use it once per screen, for the one number that matters.
+- Amber is not a brand color. It exists only as the warning status.
+
+## Known gaps
+
+| Gap | When to fix |
+| --- | --- |
+| Data lives in memory and resets on reload | Supabase phase |
+| Roles hide screens in the browser only. That is not security. | Supabase phase, with rules in the database |
+| Stripe, GoHighLevel and n8n are sample rows | Webhooks phase |
+| No vector logo, so the mark is a PNG | When the source file is available |
+| Share image `/opengraph-image.jpg` is missing | Before launch |
+| `npm audit` lists 4 issues in `svgo`, a build tool used through `@svgr/webpack` | When `@svgr` updates |

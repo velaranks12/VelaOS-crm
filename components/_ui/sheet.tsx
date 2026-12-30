@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from "react";
 import { Dialog as SheetPrimitive } from "radix-ui";
-import { cn } from "@/lib/utils";
+import { cn, keepOpenForToast } from "@/lib/utils";
 
 function Sheet(props: ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
@@ -24,7 +24,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-power3-in data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:ease-power3-out fixed inset-0 z-50 bg-black/60 backdrop-blur-[6px] duration-350 data-[state=closed]:duration-250",
+        "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:ease-power3-in data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:ease-power3-out fixed inset-0 z-50 bg-scrim backdrop-blur-[6px] duration-350 data-[state=closed]:duration-250",
         className,
       )}
       {...props}
@@ -47,6 +47,14 @@ function SheetContent({
       <SheetOverlay />
       <SheetPrimitive.Content
         data-slot="sheet-content"
+        onPointerDownOutside={(event) => {
+          const original = event.detail.originalEvent;
+          keepOpenForToast({
+            target: original.target,
+            preventDefault: () => event.preventDefault(),
+          });
+        }}
+        onFocusOutside={(event) => event.preventDefault()}
         className={cn(
           "bg-background text-foreground data-[state=closed]:animate-out data-[state=closed]:ease-power3-in data-[state=open]:animate-in data-[state=open]:ease-power3-out fixed z-50 flex w-full flex-col duration-350 outline-none data-[state=closed]:duration-250",
           side === "right" &&
